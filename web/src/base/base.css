@@ -1,0 +1,268 @@
+@font-face {
+  font-family: Schibsted;
+  src: url('@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Atkinson;
+  src: url('@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+/* O zero cortado da Atkinson parece defeito para quem não programa. */
+@font-face {
+  font-family: Atkinson;
+  src: url('@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
+  /* O peso tem que ser igual ao da Atkinson, senão o navegador não junta as duas. */
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+30-39;
+}
+
+:root {
+  --fundo: #e6ebef;
+  --papel: #ffffff;
+  --tinta: #13212e;
+  --tinta-2: #4b5a68;
+  --tinta-3: #647382;
+  --linha: #dbe2e8;
+  --linha-forte: #8595a3;
+  --suave: #f1f4f7;
+  --sim: #1c7c54;
+  --sim-claro: #dff1e8;
+  --perigo: #b4231f;
+  --perigo-claro: #fbe8e6;
+  --alerta: #ffc53d;
+  --alerta-claro: #fff2cf;
+
+  /* Cada frente tem a sua. Todas leem com texto branco. */
+  --f0: #2a5bd7;
+  --f1: #b3431f;
+  --f2: #0f6e7c;
+  --f3: #a3306b;
+  --f4: #856000;
+  --f5: #6246b8;
+  --f6: #54701a;
+  --f7: #4a5a6b;
+
+  --raio: 18px;
+  --raio-p: 12px;
+  --sombra: 0 1px 2px rgb(19 33 46 / 7%), 0 14px 34px -18px rgb(19 33 46 / 30%);
+  --titulo: Schibsted, Atkinson, system-ui, sans-serif;
+  /* Largura da fila no computador. */
+  --fila: max(330px, 27vw);
+  color-scheme: light;
+}
+@media (min-width: 1480px) {
+  :root {
+    --fila: max(360px, 24vw);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--fundo);
+}
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.45 Atkinson, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+body.preso {
+  overflow: hidden;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--titulo);
+  font-weight: 800;
+  letter-spacing: -0.012em;
+  word-spacing: 0.05em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 1.75rem;
+}
+h2,
+h3 {
+  letter-spacing: 0;
+}
+h2 {
+  font-size: 1.25rem;
+}
+h3 {
+  font-size: 1.0625rem;
+}
+:where(div, section, form, ul, ol, li, figure, header, article, a, button) {
+  min-width: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+}
+img,
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px;
+}
+::selection {
+  background: var(--alerta);
+  color: var(--tinta);
+}
+.fraco {
+  color: var(--tinta-2);
+}
+.menor {
+  font-size: 0.9375rem;
+}
+.quebra {
+  overflow-wrap: anywhere;
+}
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.f0 { --cor: var(--f0); }
+.f1 { --cor: var(--f1); }
+.f2 { --cor: var(--f2); }
+.f3 { --cor: var(--f3); }
+.f4 { --cor: var(--f4); }
+.f5 { --cor: var(--f5); }
+.f6 { --cor: var(--f6); }
+.f7 { --cor: var(--f7); }
+
+/* Página comum: frentes, histórico e ajustes. */
+.pagina {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+  padding: 22px 16px 28px;
+}
+@media (min-width: 1000px) {
+  .pagina {
+    gap: 26px;
+    padding: 34px 36px 48px;
+  }
+  .pagina > h1 {
+    font-size: 2.125rem;
+  }
+}
+
+/* Botões. Tudo que se toca tem forma cheia ou borda forte. */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 650;
+  transition: transform 0.12s;
+}
+.botao:active {
+  transform: scale(0.97);
+}
+.botao.claro {
+  background: var(--papel);
+  color: var(--tinta);
+  box-shadow: inset 0 0 0 1.5px var(--linha-forte);
+}
+.botao.perigo {
+  background: var(--perigo);
+}
+.botao:disabled {
+  opacity: 0.5;
+}
+.campo {
+  display: grid;
+  gap: 6px;
+}
+.campo > span {
+  font-weight: 650;
+}
+.campo input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 15px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 1.5px var(--linha-forte);
+}
+.campo input:focus {
+  box-shadow: inset 0 0 0 3px var(--tinta);
+  outline: none;
+}
+.campo .erro,
+.erro {
+  color: var(--perigo);
+  font-weight: 600;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.entra {
+  animation: subir var(--t-padrao, 0.5s) var(--mola-padrao, ease-out) backwards;
+}

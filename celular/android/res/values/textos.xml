@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="canal_ligacao">Ligação com o computador</string>
+    <string name="canal_perguntas">Perguntas dos agentes</string>
+    <string name="ligado">Ligado ao seu computador</string>
+    <string name="procurando">Procurando o seu computador</string>
+    <string name="mira">Aponte para o QR Code na tela do computador</string>
+    <string name="trocar_titulo">Trocar de computador?</string>
+    <string name="trocar_texto">Este celular deixa de falar com o computador atual. Suas respostas continuam lá.</string>
+    <string name="trocar_sim">Trocar</string>
+    <string name="cancelar">Cancelar</string>
+</resources>

@@ -1,0 +1,13 @@
+/dados/
+/exemplo/
+/painel
+/painel.exe
+/painel-*.exe
+/dist/
+node_modules/
+web/dist/*
+!web/dist/.gitkeep
+/capturas/
+.env
+/jornada.exe
+/tmp/

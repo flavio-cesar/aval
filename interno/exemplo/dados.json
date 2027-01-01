@@ -1,0 +1,433 @@
+[
+ {
+  "agente": "Codex",
+  "ha_min": 2000,
+  "pergunta": {
+   "frente": "App de Treino",
+   "conversa": "treino c3",
+   "tipo": "escolha",
+   "titulo": "Por qual celular começamos?",
+   "contexto": "Dá para lançar nos dois, mas o primeiro teste precisa de um só.",
+   "decisao": "Escolher onde sai a primeira versão.",
+   "recomendacao": "Android, porque 8 das 10 pessoas do teste usam.",
+   "opcoes": [
+    {
+     "nome": "Android",
+     "explica": "Sai em uma semana.",
+     "recomendada": true
+    },
+    {
+     "nome": "iPhone",
+     "explica": "Precisa da conta de desenvolvedor, de US$ 99 por ano."
+    },
+    {
+     "nome": "Os dois juntos",
+     "explica": "Atrasa umas três semanas."
+    }
+   ]
+  },
+  "responder": {
+   "Tipo": "escolha",
+   "Texto": "e chama a Júlia para o teste",
+   "Escolhidas": [
+    "Android"
+   ],
+   "Leu": true
+  }
+ },
+ {
+  "agente": "Claude Code",
+  "ha_min": 2900,
+  "pergunta": {
+   "frente": "Loja de Velas",
+   "conversa": "loja a1",
+   "assunto": "frete-gratis",
+   "titulo": "Coloco frete grátis acima de R$ 120?",
+   "contexto": "A média por pedido hoje é R$ 96.",
+   "recomendacao": "Sim. Quem está perto do valor costuma pôr mais uma vela.",
+   "recomenda": "sim",
+   "se_sim": "Ligo a regra na loja.",
+   "se_nao": "Deixo o frete como está."
+  },
+  "responder": {
+   "Tipo": "texto",
+   "Texto": "pode, mas só para Sul e Sudeste",
+   "Leu": true
+  }
+ },
+ {
+  "agente": "Claude Code",
+  "ha_min": 1500,
+  "pergunta": {
+   "frente": "Site da Padaria",
+   "conversa": "padaria b2",
+   "titulo": "Tiro o carrossel do topo?",
+   "recomendacao": "Sim, quase ninguém passa da primeira foto.",
+   "recomenda": "sim",
+   "se_sim": "Troco por uma foto só.",
+   "se_nao": "Mantenho as cinco fotos."
+  },
+  "responder": {
+   "Tipo": "sim",
+   "Texto": "",
+   "Leu": true
+  }
+ },
+ {
+  "agente": "Codex",
+  "ha_min": 1440,
+  "pergunta": {
+   "frente": "App de Treino",
+   "conversa": "treino c3",
+   "assunto": "cor-principal",
+   "titulo": "Uso laranja como cor principal?",
+   "recomendacao": "Sim, contrasta bem com as fotos.",
+   "recomenda": "sim",
+   "se_sim": "Aplico laranja nos botões.",
+   "se_nao": "Testo verde."
+  },
+  "responder": {
+   "Tipo": "nao",
+   "Texto": "laranja é da concorrência, tenta azul escuro",
+   "Leu": true
+  }
+ },
+ {
+  "agente": "Claude Code",
+  "ha_min": 75,
+  "pergunta": {
+   "frente": "Servidor",
+   "conversa": "servidor d4",
+   "titulo": "Aumento o plano da hospedagem?",
+   "contexto": "A memória passou de 90% três vezes nesta semana.",
+   "recomendacao": "Ainda não. Dá para limpar o cache antes.",
+   "recomenda": "nao",
+   "se_sim": "Troco para o plano de R$ 79 por mês.",
+   "se_nao": "Limpo o cache e observo por mais uma semana."
+  },
+  "responder": {
+   "Tipo": "nao",
+   "Texto": "",
+   "Leu": false
+  }
+ },
+ {
+  "agente": "Codex",
+  "ha_min": 320,
+  "andamento": {
+   "frente": "Planilha de custos",
+   "estado": "rodando",
+   "texto": "Somando as notas de novembro.",
+   "conversa": "custos j9",
+   "icone": "dinheiro"
+  }
+ },
+ {
+  "agente": "Claude Code",
+  "ha_min": 4,
+  "andamento": {
+   "frente": "Loja de Velas",
+   "estado": "rodando",
+   "texto": "Escrevendo as descrições das 12 velas.",
+   "conversa": "loja a1"
+  }
+ },
+ {
+  "agente": "Codex",
+  "ha_min": 11,
+  "andamento": {
+   "frente": "App de Treino",
+   "estado": "parado",
+   "texto": "Esperando a cor para seguir com as telas.",
+   "conversa": "treino c3"
+  }
+ },
+ {
+  "agente": "Claude Code",
+  "ha_min": 2,
+  "andamento": {
+   "frente": "Podcast Fora da Curva",
+   "estado": "rodando",
+   "texto": "Cortando o episódio 14 em trechos curtos.",
+   "conversa": "podcast e5"
+  }
+ },
+ {
+  "agente": "Claude Code",
+  "ha_min": 320,
+  "andamento": {
+   "frente": "Servidor",
+   "estado": "rodando",
+   "texto": "Copiando os arquivos antigos.",
+   "conversa": "servidor d4"
+  }
+ },
+ {
+  "agente": "Gemini",
+  "ha_min": 50,
+  "andamento": {
+   "frente": "Site da Padaria",
+   "estado": "pronto",
+   "texto": "Página nova pronta para você ver.",
+   "conversa": "padaria g6"
+  }
+ },
+ {
+  "agente": "Codex",
+  "ha_min": 38,
+  "pergunta": {
+   "frente": "App de Treino",
+   "conversa": "treino c3",
+   "assunto": "cor-principal",
+   "urgencia": "agora",
+   "o_que_mudou": "Testei o azul escuro: some no fundo preto.",
+   "titulo": "Qual cor principal eu uso no app?",
+   "contexto": "O app tem 15 telas e só a primeira está pronta. As outras 14 estão paradas esperando a cor dos botões e dos números. Você descartou laranja ontem por causa da concorrência e pediu azul escuro, mas ele some no fundo preto.",
+   "recomendacao": "Verde-limão. É o que mais aparece no fundo preto, inclusive no sol.",
+   "opcoes": [
+    {
+     "nome": "Verde-limão",
+     "explica": "Aparece bem no preto e no sol. Lembra apps de corrida.",
+     "recomendada": true
+    },
+    {
+     "nome": "Azul claro",
+     "explica": "Fica perto do que você pediu. Perde um pouco de força no sol."
+    },
+    {
+     "nome": "Branco",
+     "explica": "O mais discreto. As fotos dos treinos viram o destaque."
+    },
+    {
+     "nome": "Amarelo",
+     "explica": "Chama muita atenção. Pode cansar em treino longo."
+    },
+    {
+     "nome": "Coral",
+     "explica": "Quente e diferente, mas chega perto do laranja da concorrência."
+    }
+   ],
+   "tipo": "escolha",
+   "decisao": "Escolher a cor dos botões e dos números do app inteiro."
+  }
+ },
+ {
+  "agente": "Claude Code",
+  "ha_min": 26,
+  "imagens": [
+   "vela-clara.jpg",
+   "vela-escura.jpg"
+  ],
+  "pergunta": {
+   "frente": "Loja de Velas",
+   "conversa": "loja a1",
+   "urgencia": "agora",
+   "titulo": "Uso a capa clara no catálogo de Natal?",
+   "contexto": "O catálogo de Natal tem 24 páginas e já está todo diagramado. Só a capa ficou com duas versões, com a mesma foto. A gráfica fecha o arquivo hoje às 18h, e depois disso só em janeiro.",
+   "recomendacao": "A clara. O nome da loja lê melhor no tamanho pequeno.",
+   "recomenda": "sim",
+   "se_sim": "Mando a clara para a pasta da gráfica.",
+   "se_nao": "Uso a escura.",
+   "decisao": "Dizer qual das duas capas vai para a gráfica."
+  }
+ },
+ {
+  "agente": "Claude Code",
+  "ha_min": 22,
+  "pergunta": {
+   "frente": "Loja de Velas",
+   "conversa": "loja a1",
+   "tipo": "varias",
+   "titulo": "Quais kits entram na promoção de janeiro?",
+   "contexto": "Janeiro costuma vender metade de dezembro. A ideia é uma promoção de duas semanas com o que sobrou do Natal, para liberar espaço no estoque antes da coleção de outono.",
+   "decisao": "Marcar os kits que podem ter 20% de desconto.",
+   "recomendacao": "Os três primeiros. Juntos, são 70% do que está parado.",
+   "opcoes": [
+    {
+     "nome": "Kit Lareira",
+     "explica": "41 parados. Mesmo com desconto, sobra R$ 18 em cada.",
+     "recomendada": true
+    },
+    {
+     "nome": "Kit Ceia",
+     "explica": "33 parados. Só faz sentido vender até o fim de janeiro.",
+     "recomendada": true
+    },
+    {
+     "nome": "Kit Canela",
+     "explica": "27 parados. É o que mais recebe elogio.",
+     "recomendada": true
+    },
+    {
+     "nome": "Kit Lavanda",
+     "explica": "9 parados. Vende bem o ano todo sem desconto."
+    },
+    {
+     "nome": "Kit Banho",
+     "explica": "6 parados. O fornecedor subiu o preço, sobra pouco."
+    },
+    {
+     "nome": "Velas avulsas",
+     "explica": "Cerca de 80 parados. Dá mais trabalho para embalar."
+    }
+   ]
+  }
+ },
+ {
+  "agente": "Gemini",
+  "ha_min": 55,
+  "pergunta": {
+   "frente": "Site da Padaria",
+   "conversa": "padaria g6",
+   "tipo": "aberta",
+   "urgencia": "quando_der",
+   "titulo": "Como a dona da padaria quer ser apresentada?",
+   "contexto": "A página nova tem um espaço para contar quem faz os pães. Procurei no Instagram e só achei fotos, sem nenhuma história escrita.",
+   "decisao": "Contar em duas ou três frases quem ela é e como começou.",
+   "recomendacao": "Fale do jeito que você contaria para um amigo. Eu arrumo depois."
+  }
+ },
+ {
+  "agente": "Claude Code",
+  "ha_min": 19,
+  "pergunta": {
+   "frente": "Podcast Fora da Curva",
+   "conversa": "podcast e5",
+   "titulo": "Publico o episódio 14 amanhã às 7h?",
+   "contexto": "É o episódio com a Marina, dos sabonetes. O convidado já aprovou o corte. Falta você conferir a descrição que aparece nos aplicativos.",
+   "recomendacao": "Sim. Terça de manhã foi o melhor horário dos últimos cinco.",
+   "recomenda": "sim",
+   "se_sim": "O episódio vai ao ar em todos os aplicativos.",
+   "se_nao": "Deixo guardado como rascunho.",
+   "sem_volta": "publicar",
+   "texto": "Ep. 14: O dia em que a feira virou loja\n\nA Marina vendia sabonete na praça e hoje entrega para 11 cidades. Ela conta quanto custou o primeiro erro e por que quase desistiu em março.\n\nApoie o programa e receba os episódios um dia antes.",
+   "decisao": "Autorizar a publicação com esta descrição."
+  }
+ },
+ {
+  "agente": "Gemini",
+  "ha_min": 48,
+  "pergunta": {
+   "frente": "Site da Padaria",
+   "conversa": "padaria g6",
+   "titulo": "Aprova a página nova da padaria?",
+   "contexto": "A página antiga abria o cardápio num arquivo que ninguém baixava no celular. Na nova, ele aparece direto, com os preços. Testei em três celulares.",
+   "recomendacao": "Sim. Testei em três celulares.",
+   "recomenda": "sim",
+   "se_sim": "Deixo pronta para a dona da padaria ver.",
+   "se_nao": "Me diga o que mudar.",
+   "links": [
+    {
+     "nome": "Ver a página",
+     "url": "https://padaria.exemplo.com.br/nova"
+    }
+   ],
+   "decisao": "Dizer se ela já pode ir para a dona da padaria ver."
+  }
+ },
+ {
+  "agente": "Claude Code",
+  "ha_min": 31,
+  "pergunta": {
+   "frente": "Servidor",
+   "conversa": "servidor d4",
+   "titulo": "Apago as cópias de segurança de 2024?",
+   "contexto": "O servidor guarda uma cópia por quinzena desde 2024. As de 2024 ocupam 61 GB, e ninguém abre uma delas há mais de um ano. As de 2025 e 2026 continuam.",
+   "recomendacao": "Sim, ninguém abriu essas cópias em mais de um ano.",
+   "recomenda": "sim",
+   "se_sim": "Apago 24 arquivos do servidor.",
+   "se_nao": "Deixo tudo e aviso quando o disco chegar a 90%.",
+   "sem_volta": "apagar",
+   "decisao": "Autorizar a limpeza dos 24 arquivos de 2024."
+  }
+ },
+ {
+  "agente": "Claude Code",
+  "ha_min": 70,
+  "pergunta": {
+   "frente": "Loja de Velas",
+   "conversa": "loja a1",
+   "assunto": "mensagem-atraso",
+   "titulo": "Mando desculpa para quem recebeu atrasado?",
+   "contexto": "Foram 8 pedidos com mais de cinco dias de atraso.",
+   "recomendacao": "Sim, com um cupom de 10%.",
+   "recomenda": "sim",
+   "se_sim": "Envio a mensagem para os 8 clientes.",
+   "se_nao": "Respondo só quem reclamar.",
+   "sem_volta": "enviar",
+   "texto": "Oi, {nome}! Seu pedido demorou mais do que a gente prometeu, e a culpa foi nossa. Na próxima compra, use VELA10 e ganhe 10%."
+  }
+ },
+ {
+  "agente": "Gemini",
+  "ha_min": 64,
+  "pergunta": {
+   "frente": "Loja de Velas",
+   "conversa": "atendimento h7",
+   "titulo": "Mando mensagem de desculpa pelo pedido atrasado?",
+   "contexto": "Três clientes perguntaram do prazo no Instagram.",
+   "recomendacao": "Sim, sem cupom.",
+   "recomenda": "sim",
+   "se_sim": "Respondo os três no Direct.",
+   "se_nao": "Espero você escrever.",
+   "sem_volta": "enviar"
+  }
+ },
+ {
+  "agente": "Codex",
+  "ha_min": 130,
+  "pergunta": {
+   "frente": "App de Treino",
+   "conversa": "treino c3",
+   "urgencia": "quando_der",
+   "titulo": "O descanso entre séries toca som?",
+   "recomendacao": "Sim, com opção de desligar.",
+   "recomenda": "sim",
+   "se_sim": "Coloco um toque curto.",
+   "se_nao": "Só vibra."
+  },
+  "responder": {
+   "Tipo": "sim",
+   "Texto": "toque curto"
+  },
+  "depois_muda": {
+   "contexto": "Descobri que o som pausa a música de quem treina com fone.",
+   "recomendacao": "Não. Só vibrar, para não cortar a música.",
+   "recomenda": "nao",
+   "o_que_mudou": "O som corta a música do fone."
+  }
+ },
+ {
+  "agente": "Claude Code",
+  "ha_min": 95,
+  "pergunta": {
+   "frente": "Podcast Fora da Curva",
+   "conversa": "podcast e5",
+   "titulo": "Normalizo em -16 LUFS?",
+   "recomendacao": "Sim, é o padrão dos aplicativos.",
+   "recomenda": "sim",
+   "se_sim": "Aplico em todos os episódios.",
+   "se_nao": "Deixo como está."
+  },
+  "responder": {
+   "Tipo": "explica",
+   "Texto": "não sei o que é isso",
+   "Leu": true
+  }
+ },
+ {
+  "agente": "Gemini",
+  "ha_min": 200,
+  "adiar_h": 16,
+  "pergunta": {
+   "frente": "Site da Padaria",
+   "conversa": "padaria g6",
+   "urgencia": "quando_der",
+   "titulo": "Coloco o horário de feriado no site?",
+   "recomendacao": "Sim, antes do dia 24.",
+   "recomenda": "sim",
+   "se_sim": "Atualizo a página de contato.",
+   "se_nao": "Deixo o horário normal."
+  }
+ }
+]

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por montar.sh, de marca/marca.json. -->
+<resources>
+    <string name="nome">Aval</string>
+    <color name="fundo">#F4F6F5</color>
+    <color name="destaque">#08664F</color>
+    <color name="icone_fundo">#13212E</color>
+</resources>

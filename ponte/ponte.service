@@ -1,0 +1,46 @@
+# Modelo para o systemd. Usuário próprio e sem privilégio, pouca memória e pouca
+# CPU. Copie para /etc/systemd/system/painel-ponte.service.
+[Unit]
+Description=Ponte do painel de decisoes (celular fora de casa)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/opt/painel-ponte/ponte -escuta :8443 -paineis /etc/painel-ponte/paineis.txt
+DynamicUser=yes
+Restart=always
+RestartSec=5
+MemoryHigh=48M
+MemoryMax=64M
+MemorySwapMax=0
+CPUQuota=20%
+CPUWeight=20
+Nice=10
+TasksMax=64
+LimitNOFILE=1024
+Environment=GOMAXPROCS=1 GOMEMLIMIT=40MiB
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+
+[Install]
+WantedBy=multi-user.target

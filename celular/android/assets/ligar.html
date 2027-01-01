@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src file:; img-src data:">
+<title>Ligar</title>
+<style>
+@font-face { font-family: Schibsted; src: url(schibsted.woff2); font-weight: 400 900 }
+@font-face { font-family: Atkinson; src: url(atkinson.woff2); font-weight: 200 800 }
+@font-face { font-family: Atkinson; src: url(schibsted.woff2); font-weight: 200 800; unicode-range: U+30-39 }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent }
+body { min-height: 100vh; display: grid; background: @FUNDO@; color: @TINTA@; font: 450 17px/1.45 Atkinson, sans-serif; user-select: none }
+section { display: none; align-content: center; gap: 16px; padding: 32px 24px; max-width: 460px; width: 100%; margin: 0 auto }
+section.aqui { display: grid; animation: entra .42s cubic-bezier(.2, .9, .3, 1.1) }
+@keyframes entra { from { opacity: 0; transform: translateY(18px) } }
+h1 { font: 760 32px/1.12 Schibsted, sans-serif; letter-spacing: -.02em; text-wrap: balance }
+svg.marca { width: 76px; margin-bottom: 8px }
+button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 20px; border: 0; border-radius: 16px; font: 700 18px Atkinson, sans-serif; background: @DESTAQUE@; color: #fff; transition: transform .18s, background .16s }
+button:active { transform: scale(.98) }
+button.claro { background: #fff; color: @TINTA@ }
+button.nu { background: none; color: @TINTA@; min-height: 48px; font-size: 17px }
+label { display: grid; gap: 6px; font-weight: 650 }
+input { min-height: 58px; padding: 0 16px; border: 2px solid transparent; border-radius: 14px; background: #fff; color: inherit; font: 650 19px Atkinson, sans-serif; outline: 0; user-select: text; width: 100% }
+input:focus { border-color: @DESTAQUE@ }
+input::placeholder { color: #7a8794; font-weight: 450 }
+.erro { padding: 14px 16px; border-radius: 14px; background: #fbe9e7; color: #8c1f14; font-weight: 600; display: none }
+.erro.tem { display: block }
+.fraco { color: #4d5d6b }
+.roda { width: 54px; height: 54px; border-radius: 50%; border: 6px solid #cdd6dd; border-top-color: @DESTAQUE@; animation: roda .9s linear infinite; margin-bottom: 8px }
+@keyframes roda { to { transform: rotate(1turn) } }
+.icone { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+</style>
+<body>
+<section id="inicio">
+  <svg class="marca" viewBox="4 6 40 36"><path fill="@DESTAQUE@" d="M4 13a7 7 0 0 1 7-7h11.2a7 7 0 0 1 5.6 2.8l2.3 3.1a3 3 0 0 0 2.4 1.2H37a7 7 0 0 1 7 7V35a7 7 0 0 1-7 7H11a7 7 0 0 1-7-7Z"/><path fill="none" stroke="#c5ffb8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="m15 27.5 6.4 6.3L33.5 21"/></svg>
+  <h1>Ligue ao seu computador</h1>
+  <p>No painel do computador, abra Ajustes e toque em <b>Ligar celular</b>.</p>
+  <p class="erro" id="erro" role="alert"></p>
+  <button onclick="limpar(); Ponte.camera()"><svg class="icone" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M8 8h3v3H8zM14 14h2v2h-2zM14 8h2v2h-2zM8 14h2v2H8z"/></svg>Ler o QR Code</button>
+  <button class="claro" onclick="limpar(); Ponte.colar()"><svg class="icone" viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 3h6v4H9z"/></svg>Colar o código</button>
+  <button class="nu" onclick="mostrar('digitar')">Digitar</button>
+</section>
+<section id="digitar">
+  <h1>Digite o que aparece no painel</h1>
+  <p class="erro" id="erro2" role="alert"></p>
+  <label>Endereço<input id="endereco" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="192.168.0.10:4786"></label>
+  <label>Código<input id="codigo" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCDE-FGHJK"></label>
+  <button onclick="limpar(); Ponte.digitar(endereco.value, codigo.value)">Ligar</button>
+  <button class="nu" onclick="mostrar('inicio')">Voltar</button>
+</section>
+<section id="ligando">
+  <div class="roda"></div>
+  <h1>Procurando o seu computador</h1>
+</section>
+<section id="longe">
+  <h1>Seu computador está fora de alcance</h1>
+  <p id="porque">Veja se ele está ligado, com o painel aberto.</p>
+  <p class="fraco">Continuo tentando sozinho. Não precisa ligar de novo.</p>
+  <button onclick="Ponte.deNovo()">Tentar de novo</button>
+  <button class="nu" onclick="Ponte.trocar()">Trocar de computador</button>
+</section>
+<script>
+const frases = {
+  codigo: 'Não achei um código do painel aí. Copie de novo e cole aqui.',
+  errado: 'Esse código não é o último que o painel gerou. Copie o mais novo, ou gere outro.',
+  usado: 'Esse código já ligou outro celular. Gere outro no painel.',
+  vencido: 'Esse código passou dos 10 minutos. Gere outro no painel.',
+  muitos: 'Foram muitas tentativas erradas com esse código. Gere outro no painel.',
+  painel: 'O painel deu erro ao guardar este celular. O código continua valendo: tente de novo.',
+  semrede: 'Este celular está sem internet.',
+  fechado: 'O computador respondeu, mas o painel está fechado nele. Abra o painel e tente de novo com o mesmo código.',
+  longe: 'Não alcancei o computador. Este código só serve no mesmo Wi-Fi dele. Pode tentar de novo com o mesmo código.',
+  outro: 'Quem respondeu nesse endereço não é o seu painel. Gere outro código.',
+  'ponte-fora': 'O computador está desligado, sem internet ou com o painel fechado. O código continua valendo.',
+  'ponte-longe': 'Não consegui sair desta rede. Tente pelos dados do celular, com o mesmo código.',
+  camera: 'Sem a câmera, use Colar o código ou Digitar.',
+  cortado: 'Este celular foi desligado do painel. Para voltar, ligue de novo.',
+}
+const longes = {
+  semrede: 'Este celular está sem internet.',
+  fechado: 'O computador respondeu, mas o painel está fechado nele.',
+  longe: 'Veja se ele está ligado, com o painel aberto, e se os dois estão no mesmo Wi-Fi.',
+  outro: 'Quem respondeu no endereço dele não é o seu painel.',
+  'ponte-fora': 'Ele está desligado, sem internet ou com o painel fechado.',
+  'ponte-longe': 'Esta rede não deixou chegar até ele. Tente pelos dados do celular.',
+}
+function porque(qual) { document.getElementById('porque').textContent = longes[qual] ?? longes.longe }
+let origem = 'inicio'
+function mostrar(qual) {
+  if (qual === 'cortado') { mostrar('inicio'); return deuErro('cortado') }
+  if (qual === 'inicio' || qual === 'digitar') origem = qual
+  for (const s of document.querySelectorAll('section')) s.classList.toggle('aqui', s.id === qual)
+}
+function limpar() { for (const e of document.querySelectorAll('.erro')) e.classList.remove('tem') }
+function deuErro(qual) {
+  mostrar(origem)
+  const digitando = origem === 'digitar'
+  const e = document.getElementById(digitando ? 'erro2' : 'erro')
+  e.textContent = digitando && qual === 'codigo' ? 'Falta uma parte. O endereço e o código aparecem embaixo do QR Code.' : frases[qual] ?? frases.longe
+  e.classList.add('tem')
+}
+function voltar() {
+  if (!document.getElementById('digitar').classList.contains('aqui')) return false
+  mostrar('inicio')
+  return true
+}
+mostrar(location.hash.slice(1) || 'inicio')
+</script>
